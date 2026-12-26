@@ -11,6 +11,8 @@ python3 -m http.server -d dist 8000   # any static server works
 
 **Vercel:** set the project root to `web/`. `vercel.json` sets the build command and `dist` output.
 
+**Analytics:** builds on Vercel (`VERCEL=1`) load Vercel Web Analytics through `inject()` in `src/main.js`. Local and other static builds leave it out.
+
 ## Bundles
 
 **Production (milestone 3):** at build time, `VITE_BLOB_PUBLIC_BASE` (set in `.env.production` and in the Vercel project) points the viewer at the Vercel Blob store that `tools/produce.py` publishes to. The viewer reads `<base>/index.json`, `<base>/status.json` and `<base>/bundles/<id>/`. Build with `VITE_BLOB_PUBLIC_BASE= npm run build` to use the committed sample instead. See `docs/PRODUCTION.md`.
